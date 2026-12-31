@@ -240,6 +240,8 @@ svg .vec { fill: none; stroke-width: 3.500; stroke-linejoin: round; stroke-linec
 .unit { border-top: 2px solid var(--ink); padding-top: 10px; margin-top: 20px; } .unit h3 { margin: 0 0 8px; display: flex; justify-content: space-between; gap: 12px; } .unit h3 small { font-family: Hind, sans-serif; white-space: nowrap; }
 .chs { display: grid; gap: 10px 28px; } @media (min-width: 820px) { .chs { grid-template-columns: 1fr 1fr; } } .chap { padding: 6px 0 4px; } .chap > b { display: block; margin-bottom: 4px; } .chap.no { color: var(--soft); } .chap.no > b { font-weight: 400; margin: 0; } .chap .chip { font-size: 16px; text-align: left; }
 
+footer a { color: inherit; }
+
 </style>
 </head>
 <body>
@@ -4549,7 +4551,7 @@ svg .vec { fill: none; stroke-width: 3.500; stroke-linejoin: round; stroke-linec
     document.getElementById('tools').innerHTML = `<button type="button" data-act="lang" lang="${d.lang === 'hi' ? 'en' : 'hi'}">${d.lang === 'hi' ? 'English' : 'हिन्दी'}</button><button type="button" data-act="theme" aria-label="${tr('Switch light or dark', 'हल्का या गहरा रंग')}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>`;
     // Only promise offline use when it is really true here.
     const offline = location.protocol === 'file:' || ('serviceWorker' in navigator && navigator.serviceWorker.controller);
-    document.getElementById('foot').textContent = (offline ? tr('Works without internet. ', 'बिना इंटरनेट भी चलता है। ') : '') + tr('No login, no payment, no personal details.', 'न लॉगिन, न पैसे, न निजी जानकारी।');
+    document.getElementById('foot').innerHTML = (offline ? tr('Works without internet. ', 'बिना इंटरनेट भी चलता है। ') : '') + tr('No login, no payment, no personal details.', 'न लॉगिन, न पैसे, न निजी जानकारी।') + ` <a href="privacy.html">${tr('Privacy policy', 'गोपनीयता नीति')}</a><br>${tr('An independent student project. Not connected with CBSE, NCERT or any university.', 'यह एक स्वतंत्र छात्र प्रोजेक्ट है। CBSE, NCERT या किसी विश्वविद्यालय से जुड़ा नहीं है।')}`;
     const y = window.scrollY;
     root.innerHTML = VIEWS[S.view]();
     root.querySelectorAll('[data-widget]').forEach(el => BT.widgets.show(el, BT.lessons[el.dataset.widget].w, tr));
